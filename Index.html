@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Heart Disease Prediction</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css?family=Poppins:200,300,400,500,600,700,800,900&display=swap');
+
+        body {
+            margin: 5px;
+            padding: 5px;
+            font-family: 'Poppins', sans-serif;
+            background: rgb(51, 134, 207);
+            color: white;
+            height: 100%;
+            display:flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .form-container {
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid white;
+            border-radius: 15px;
+            padding: 20px 30px;
+            width: 80%;
+            max-width: 900px;
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        h1 {
+            text-align: center;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+        }
+
+        form {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        label {
+            font-weight: 500;
+            margin-bottom: 5px;
+        }
+
+        input[type="number"],
+        input[type="radio"] {
+            font-size: 16px;
+        }
+
+        input[type="number"] {
+            width: 80%;
+            padding: 10px;
+            border: 1px solid white;
+            border-radius: 5px;
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        input[type="number"]:focus {
+            background: white;
+            color: rgb(51, 134, 207);
+        }
+
+        .radio-group {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        button {
+            grid-column: span 3;
+            padding: 10px;
+            border: 2px solid white;
+            background: none;
+            color: white;
+            border-radius: 5px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: white;
+            color: rgb(51, 134, 207);
+        }
+
+        .output {
+            grid-column: span 3;
+            text-align: center;
+            margin-top: 20px;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.2);
+            border: 1px solid white;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="form-container">
+        <h1>Heart Disease Prediction</h1>
+        <form method="POST">
+            <div class="form-group">
+                <label for="age">Age:</label>
+                <input type="number" name="age" id="age" required>
+            </div>
+            <div class="form-group">
+                <label for="resting_blood_pressure">Resting Blood Pressure:</label>
+                <input type="number" name="resting_blood_pressure" id="resting_blood_pressure" required>
+            </div>
+            <div class="form-group">
+                <label for="cholesterol">Cholesterol:</label>
+                <input type="number" name="cholesterol" id="cholesterol" required>
+            </div>
+            <div class="form-group">
+                <label for="max_heart_rate_achieved">Maximum Heart Rate Achieved:</label>
+                <input type="number" name="max_heart_rate_achieved" id="max_heart_rate_achieved" required>
+            </div>
+            <div class="form-group">
+                <label for="st_depression">ST Depression Induced by Exercise:</label>
+                <input type="number" name="st_depression" id="st_depression" step="0.01" required>
+            </div>
+            <div class="form-group">
+                <label>Fasting Blood Sugar:</label>
+                <div class="radio-group">
+                    <label><input type="radio" name="fasting_blood_sugar" value="1"> Yes</label>
+                    <label><input type="radio" name="fasting_blood_sugar" value="0"> No</label>
+                </div>
+            </div>
+            <div class="form-group">
+                <label>Exercise Induced Angina:</label>
+                <div class="radio-group">
+                    <label><input type="radio" name="exercise_induced_angina" value="1"> Yes</label>
+                    <label><input type="radio" name="exercise_induced_angina" value="0"> No</label>
+                </div>
+            </div>
+            <div class="form-group">
+                <label>Gender:</label>
+                <div class="radio-group">
+                    <label><input type="radio" name="sex_male" value="1"> Male</label>
+                    <label><input type="radio" name="sex_male" value="0"> Female</label>
+                </div>
+            </div>
+            <div class="form-group">
+                <label>Chest Pain Type (Atypical Angina):</label>
+                <div class="radio-group">
+                    <label><input type="radio" name="chest_pain_type_atypical_angina" value="1"> Yes</label>
+                    <label><input type="radio" name="chest_pain_type_atypical_angina" value="0"> No</label>
+                </div>
+            </div>
+            <div class="form-group">
+                <label>Chest Pain Type (Non-Anginal Pain):</label>
+                <div class="radio-group">
+                    <label><input type="radio" name="chest_pain_type_non_anginal_pain" value="1"> Yes</label>
+                    <label><input type="radio" name="chest_pain_type_non_anginal_pain" value="0"> No</label>
+                </div>
+            </div>
+            <div class="form-group">
+                <label>Chest Pain Type (Typical Angina):</label>
+                <div class="radio-group">
+                    <label><input type="radio" name="chest_pain_type_typical_angina" value="1"> Yes</label>
+                    <label><input type="radio" name="chest_pain_type_typical_angina" value="0"> No</label>
+                </div>
+            </div>
+            <div class="form-group">
+                <label>Rest ECG (Left Ventricular Hypertrophy):</label>
+                <div class="radio-group">
+                    <label><input type="radio" name="rest_ecg_left_ventricular_hypertrophheart" value="1"> Yes</label>
+                    <label><input type="radio" name="rest_ecg_left_ventricular_hypertrophheart" value="0"> No</label>
+                </div>
+            </div>
+            <div class="form-group">
+                <label>Rest ECG (Normal):</label>
+                <div class="radio-group">
+                    <label><input type="radio" name="rest_ecg_normal" value="1"> Yes</label>
+                    <label><input type="radio" name="rest_ecg_normal" value="0"> No</label>
+                </div>
+            </div>
+            <div class="form-group">
+                <label>ST Slope (Flat):</label>
+                <div class="radio-group">
+                    <label><input type="radio" name="st_slope_flat" value="1"> Yes</label>
+                    <label><input type="radio" name="st_slope_flat" value="0"> No</label>
+                </div>
+            </div>
+            <div class="form-group">
+                <label>ST Slope (Upsloping):</label>
+                <div class="radio-group">
+                    <label><input type="radio" name="st_slope_upsloping" value="1"> Yes</label>
+                    <label><input type="radio" name="st_slope_upsloping" value="0"> No</label>
+                </div>
+            </div>            
+            <button type="submit">Predict</button>
+        </form>
+        {% if prediction is not none %}
+        <div class="output">
+            <h3>Prediction:</h3>
+            <p>{{ 'At risk of heart disease' if prediction == 1 else 'Not at risk of heart disease' }}</p>
+            <p>Probability of Risk: {{ risk_probability }}%</p>
+            <p>Probability of No Risk: {{ no_risk_probability }}%</p>
+        </div>
+        {% endif %}
+    </div>
+</body>
+</html>
